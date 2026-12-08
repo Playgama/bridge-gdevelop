@@ -222,6 +222,7 @@
             "    multiplayerRooms: [],",
             "    multiplayerRegions: [],",
             "    multiplayerLastError: '',",
+            "    multiplayerInviteLink: '',",
             "    isMultiplayerCreateRoomCompleted: false,",
             "    nextIsMultiplayerCreateRoomCompleted: false,",
             "    isMultiplayerJoinRoomCompleted: false,",
@@ -234,6 +235,8 @@
             "    nextIsMultiplayerGetRegionsCompleted: false,",
             "    isMultiplayerInviteToRoomCompleted: false,",
             "    nextIsMultiplayerInviteToRoomCompleted: false,",
+            "    isMultiplayerGetInviteLinkCompleted: false,",
+            "    nextIsMultiplayerGetInviteLinkCompleted: false,",
             "}",
             "",
             "// utils",
@@ -825,6 +828,14 @@
             "",
             "                if (gdjs._playgamaBridgeExtension.nextIsMultiplayerInviteToRoomCompleted) {",
             "                    gdjs._playgamaBridgeExtension.nextIsMultiplayerInviteToRoomCompleted = false;",
+            "                }",
+            "",
+            "                if (gdjs._playgamaBridgeExtension.isMultiplayerGetInviteLinkCompleted !== gdjs._playgamaBridgeExtension.nextIsMultiplayerGetInviteLinkCompleted) {",
+            "                    gdjs._playgamaBridgeExtension.isMultiplayerGetInviteLinkCompleted = gdjs._playgamaBridgeExtension.nextIsMultiplayerGetInviteLinkCompleted",
+            "                }",
+            "",
+            "                if (gdjs._playgamaBridgeExtension.nextIsMultiplayerGetInviteLinkCompleted) {",
+            "                    gdjs._playgamaBridgeExtension.nextIsMultiplayerGetInviteLinkCompleted = false;",
             "                }",
             "            }",
             "",
@@ -7630,6 +7641,27 @@
       "objectGroups": []
     },
     {
+      "description": "Is Multiplayer Invite Link Supported.",
+      "fullName": "Is Multiplayer Invite Link Supported",
+      "functionType": "Condition",
+      "group": "Multiplayer",
+      "name": "IsMultiplayerInviteLinkSupported",
+      "sentence": "Is Multiplayer Invite Link Supported",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "eventsFunctionContext.returnValue = !!bridge.multiplayer && bridge.multiplayer.isInviteLinkSupported;"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
       "description": "The local player is in a room (connected or reconnecting).",
       "fullName": "Multiplayer Is In Room",
       "functionType": "Condition",
@@ -8299,6 +8331,67 @@
       "objectGroups": []
     },
     {
+      "description": "Get a link to the current room to share in any way. Read it with Multiplayer Invite Link.",
+      "fullName": "Multiplayer Get Invite Link",
+      "functionType": "Action",
+      "group": "Multiplayer",
+      "name": "MultiplayerGetInviteLink",
+      "sentence": "Multiplayer Get Invite Link",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = false;",
+            "gdjs._playgamaBridgeExtension.multiplayerLastError = '';",
+            "gdjs._playgamaBridgeExtension.multiplayerInviteLink = '';",
+            "",
+            "return new Promise(resolve => {",
+            "    Promise.resolve()",
+            "        .then(() => bridge.multiplayer.getInviteLink())",
+            "        .then(link => {",
+            "            gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = true;",
+            "            gdjs._playgamaBridgeExtension.multiplayerInviteLink = link || '';",
+            "        })",
+            "        .catch(error => {",
+            "            console.log(error);",
+            "            gdjs._playgamaBridgeExtension.multiplayerLastError = error && error.code ? error.code : String(error);",
+            "        })",
+            "        .finally(() => {",
+            "            gdjs._playgamaBridgeExtension.nextIsMultiplayerGetInviteLinkCompleted = true;",
+            "            resolve();",
+            "        });",
+            "});"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
+      "description": "On Multiplayer Get Invite Link Completed.",
+      "fullName": "On Multiplayer Get Invite Link Completed",
+      "functionType": "Condition",
+      "group": "Multiplayer",
+      "name": "OnMultiplayerGetInviteLinkCompleted",
+      "sentence": "On Multiplayer Get Invite Link Completed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.isMultiplayerGetInviteLinkCompleted;"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
       "description": "Leave the current room.",
       "fullName": "Multiplayer Leave Room",
       "functionType": "Action",
@@ -8633,6 +8726,30 @@
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
             "eventsFunctionContext.returnValue = bridge.multiplayer && bridge.multiplayer.launchRoomId ? bridge.multiplayer.launchRoomId : '';"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "expressionType": {
+        "type": "string"
+      },
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
+      "description": "Link to the room from the last Multiplayer Get Invite Link.",
+      "fullName": "Multiplayer Invite Link",
+      "functionType": "StringExpression",
+      "group": "Multiplayer",
+      "name": "MultiplayerInviteLink",
+      "sentence": "",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.multiplayerInviteLink;"
           ],
           "parameterObjects": "",
           "useStrict": true,
