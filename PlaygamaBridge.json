@@ -112,6 +112,8 @@
             "    // player",
             "    isAuthorizePlayerCompleted: false,",
             "    nextIsAuthorizePlayerCompleted: false,",
+            "    isEditPlayerProfileCompleted: false,",
+            "    nextIsEditPlayerProfileCompleted: false,",
             "",
             "    // social",
             "    isShareCompleted: false,",
@@ -499,6 +501,14 @@
             "",
             "                if (gdjs._playgamaBridgeExtension.nextIsAuthorizePlayerCompleted) {",
             "                    gdjs._playgamaBridgeExtension.nextIsAuthorizePlayerCompleted = false;",
+            "                }",
+            "",
+            "                if (gdjs._playgamaBridgeExtension.isEditPlayerProfileCompleted !== gdjs._playgamaBridgeExtension.nextIsEditPlayerProfileCompleted) {",
+            "                    gdjs._playgamaBridgeExtension.isEditPlayerProfileCompleted = gdjs._playgamaBridgeExtension.nextIsEditPlayerProfileCompleted",
+            "                }",
+            "",
+            "                if (gdjs._playgamaBridgeExtension.nextIsEditPlayerProfileCompleted) {",
+            "                    gdjs._playgamaBridgeExtension.nextIsEditPlayerProfileCompleted = false;",
             "                }",
             "",
             "                // social",
@@ -3719,6 +3729,40 @@
       "objectGroups": []
     },
     {
+      "description": "Open the platform profile editor. On success Player Name and Player Photo hold the new values.",
+      "fullName": "Edit Player Profile",
+      "functionType": "Action",
+      "group": "Player",
+      "name": "EditPlayerProfile",
+      "sentence": "Edit Player Profile",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = false;",
+            "",
+            "return new Promise(resolve => {",
+            "    bridge.player.editProfile()",
+            "        .then(() => {",
+            "            gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = true;",
+            "        })",
+            "        .catch(error => console.log(error))",
+            "        .finally(() => {",
+            "            gdjs._playgamaBridgeExtension.nextIsEditPlayerProfileCompleted = true;",
+            "            resolve()",
+            "        })",
+            "})",
+            ""
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": true
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
       "description": "Is Player Authorization Supported.",
       "fullName": "Is Player Authorization Supported",
       "functionType": "Condition",
@@ -3730,6 +3774,28 @@
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": [
             "eventsFunctionContext.returnValue = bridge.player.isAuthorizationSupported;",
+            ""
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
+      "description": "Is Player Edit Profile Supported.",
+      "fullName": "Is Player Edit Profile Supported",
+      "functionType": "Condition",
+      "group": "Player",
+      "name": "IsPlayerEditProfileSupported",
+      "sentence": "Is Player Edit Profile Supported",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "eventsFunctionContext.returnValue = bridge.player.isEditProfileSupported;",
             ""
           ],
           "parameterObjects": "",
@@ -3795,6 +3861,25 @@
         {
           "type": "BuiltinCommonInstructions::JsCode",
           "inlineCode": "eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.isAuthorizePlayerCompleted;",
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
+      "description": "On Edit Player Profile Completed.",
+      "fullName": "On Edit Player Profile Completed",
+      "functionType": "Condition",
+      "group": "Player",
+      "name": "OnEditPlayerProfileCompleted",
+      "sentence": "On Edit Player Profile Completed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.isEditPlayerProfileCompleted;",
           "parameterObjects": "",
           "useStrict": true,
           "eventsSheetExpanded": false
