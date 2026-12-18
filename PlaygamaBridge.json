@@ -8011,7 +8011,7 @@
       "objectGroups": []
     },
     {
-      "description": "Create a new room and join it. Options are taken from Add Action Parameter (maxPlayers, isVisible, isOpen, filter, properties, playerName, playerProperties, syncState).",
+      "description": "Create a new room and join it. Options are taken from Add Action Parameter (maxPlayers, isVisible, isOpen, filter, properties, playerProperties, syncState).",
       "fullName": "Multiplayer Create Room",
       "functionType": "Action",
       "group": "Multiplayer",
@@ -8072,7 +8072,7 @@
       "objectGroups": []
     },
     {
-      "description": "Join a room by its id. Options are taken from Add Action Parameter (playerName, playerProperties, syncState).",
+      "description": "Join a room by its id. Options are taken from Add Action Parameter (playerProperties, syncState).",
       "fullName": "Multiplayer Join Room",
       "functionType": "Action",
       "group": "Multiplayer",
@@ -8140,7 +8140,7 @@
       "objectGroups": []
     },
     {
-      "description": "Join a public room with the same maxPlayers and exactly the same filter, or create a new one. Options are taken from Add Action Parameter (maxPlayers, filter, properties, playerName, playerProperties, syncState).",
+      "description": "Join a public room with the same maxPlayers and exactly the same filter, or create a new one. Options are taken from Add Action Parameter (maxPlayers, filter, properties, playerProperties, syncState).",
       "fullName": "Multiplayer Join Or Create Room",
       "functionType": "Action",
       "group": "Multiplayer",
